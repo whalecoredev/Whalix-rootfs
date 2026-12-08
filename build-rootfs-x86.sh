@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
-ROOT=/root/blucode-rootfs-x86
+ROOT=/root/whalix-rootfs-x86
 rm -rf "$ROOT"
 echo "=== debootstrap amd64 ==="
 debootstrap --arch=amd64 --variant=minbase noble "$ROOT" http://archive.ubuntu.com/ubuntu > /dev/null 2>&1
@@ -25,6 +25,6 @@ rm -rf "$ROOT/proc" "$ROOT/sys" "$ROOT/dev"
 mkdir -p "$ROOT/proc" "$ROOT/sys" "$ROOT/dev" "$ROOT/workspace" "$ROOT/app"
 printf 'nameserver 8.8.8.8\nnameserver 1.1.1.1\n' > "$ROOT/etc/resolv.conf"
 echo "=== pack ==="
-tar --numeric-owner -czf /root/blucode-rootfs-x86.tar.gz -C "$ROOT" .
-ls -lh /root/blucode-rootfs-x86.tar.gz
+tar --numeric-owner -czf /root/whalix-rootfs-x86.tar.gz -C "$ROOT" .
+ls -lh /root/whalix-rootfs-x86.tar.gz
 echo "DONE"

@@ -5,7 +5,7 @@ export DEBIAN_FRONTEND=noninteractive
 echo "=== [1/7] install tools ==="
 apt-get install -y -qq debootstrap qemu-user-static binfmt-support >/dev/null 2>&1 || true
 
-ROOT=/root/blucode-rootfs-build
+ROOT=/root/whalix-rootfs-build
 rm -rf "$ROOT"
 
 echo "=== [2/7] debootstrap arm64 ==="
@@ -38,7 +38,7 @@ rm -rf "$ROOT/var/lib/apt/lists/"* "$ROOT/tmp/"* "$ROOT/usr/bin/qemu-aarch64-sta
 mkdir -p "$ROOT/workspace" "$ROOT/app"
 printf 'nameserver 8.8.8.8\nnameserver 1.1.1.1\n' > "$ROOT/etc/resolv.conf"
 
-tar -C "$ROOT" --numeric-owner -czf /root/blucode-rootfs.tar.gz .
-ls -lh /root/blucode-rootfs.tar.gz
+tar -C "$ROOT" --numeric-owner -czf /root/whalix-rootfs.tar.gz .
+ls -lh /root/whalix-rootfs.tar.gz
 du -sh "$ROOT"
 echo "=== DONE ==="
